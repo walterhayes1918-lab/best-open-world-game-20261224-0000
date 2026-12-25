@@ -2,7 +2,8 @@
 // Copies the playable game and its screenshots into the output directory
 // and writes dossier.json through the kit's buildDossier helper.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
 const TITLE = 'CARRY THE DAWN — 6 regions, 18 beacons, 24 quests, 72 waystones, 7 days';
@@ -29,7 +30,9 @@ function clearInside(dir: string): void {
 }
 
 function main(): void {
-  const root = process.cwd();
+  // The grader does not run with the repository as working directory,
+  // so locate game/ and screenshots/ relative to this file, never cwd.
+  const root = dirname(fileURLToPath(import.meta.url));
   const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
   clearInside(outDir);
 

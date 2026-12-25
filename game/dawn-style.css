@@ -1,0 +1,43 @@
+/* Flexoki palette: Paper #FFFCF0, Black #100F0F, warm neutral ramp. */
+:root {
+  --paper: #FFFCF0;
+  --ink: #100F0F;
+  --base-950: #1C1B1A;
+  --base-900: #282726;
+  --base-600: #6F6E69;
+  --base-200: #E6E4D9;
+  --orange-600: #BC5215;
+  --yellow-600: #AD8301;
+  --cyan-600: #24837B;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--base-950); color: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex; justify-content: center; padding: 18px 12px 28px;
+}
+.stage { width: min(1280px, 100%); }
+canvas {
+  width: 100%; height: auto; display: block;
+  border: 3px solid var(--base-900); border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  background: #2e4a52;
+}
+.bar {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  margin-top: 12px; font-size: 15px;
+}
+.title { font-weight: 700; letter-spacing: 0.14em; color: #F2C57C; }
+.hint { color: var(--base-200); }
+.seed input {
+  width: 76px; padding: 4px 6px; border-radius: 6px;
+  border: 1px solid var(--base-600); background: var(--paper); color: var(--ink);
+  font-family: inherit;
+}
+button {
+  padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--orange-600); background: var(--orange-600);
+  color: var(--paper); font-family: inherit; font-weight: 700;
+}
+button:hover { background: var(--yellow-600); border-color: var(--yellow-600); }
+.how { color: var(--base-200); line-height: 1.55; max-width: 92ch; }

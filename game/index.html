@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARRY THE DAWN — 6 regions, 18 beacons, 24 quests, 72 waystones, 7 days</title>
+<link rel="stylesheet" href="dawn-style.css">
+</head>
+<body>
+<main class="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div class="bar">
+    <span class="title">CARRY THE DAWN</span>
+    <span class="hint">WASD / arrows move · E interact · click hotspots &amp; signposts · M map · Q quests · R restart</span>
+    <label class="seed">Seed <input id="seed" type="number" value="7" min="1" max="99999"></label>
+    <button id="restart" type="button">New order</button>
+  </div>
+  <p class="how">You are the lantern courier. In 7 days (36 action points) light all 18 beacons across
+  6 regions. Every fork costs oil, money or time — FERRY -20, MARKET +OIL, CLIFF -1 DAY — and the
+  order you light villages changes oil prices, quest rewards and which routes stay open.
+  24 quests and 72 waystones wait along the paths. Light 18/18 for full dawn, 12–17 for half.</p>
+</main>
+<script type="module" src="main-game.js"></script>
+</body>
+</html>
